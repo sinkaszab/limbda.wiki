@@ -30,7 +30,7 @@ const sum = reduce(reducer, coll, 0);
 `map` accepts 2 arguments. The first argument is a transformation function. The second argument is a collection of any type. Currently only 1 collection is accepted. The transformation function should return the transformed value or a `pair` as a new collection will be built. If no return value given, the element will be of type `undefined`. The transformation function has to accept a `pair`, an `Array` of 2 elements: key, value. Arrays & like will give their index as key, Object, Map, etc., give their defined keys. The result of a `map` transformation will be an `Array` with the returned values of the transformation function.
 
 ```javascript
-map(transormationFunction: Function, collection: AnyColl) -> Array<Item|Pair?>
+map(transformationFunction: Function, collection: AnyColl) -> Array<Item|Pair?>
 ```
 
 ### transformationFunction
@@ -51,3 +51,26 @@ const incremented = map(transformationFunction, {a: 1, b: 2, c: 3});
 ```
 
 ## filter
+
+`filter` accepts 2 arguments. A comparator function at the first place that needs to accept a `pair`--key-value type of `Array` and a collection as its second argument which can be any JS built-in collection. `filter` will return an `Array` of key-value pairs.
+
+```javascript
+filter(comparatorFunction: Function, collection: AnyColl) -> Array<Pair?>
+```
+
+### comparatorFunction
+
+You can return any value from your comparator function, but you should consider it will coerce to a `Boolean` value. The interface of the comparator function doesn't force you to return `Boolean`, but it's highly advised to not return any funky Object that would coerce to unwanted value.
+
+```javascript
+function (pair: Array) -> Any?
+```
+
+### Example
+
+```javascript
+const comparator = ([k, v]) => v > 3 ? v : null;
+
+const filtered = filter(comparator, [1, 2, 3, 4, 5, 6]);
+// => [ [ 3, 4 ], [ 4, 5 ], [ 5, 6 ] ]
+```
